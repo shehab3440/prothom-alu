@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রথম আলু - Premium News</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff4757;
+            --dark: #2f3542;
+            --glass: rgba(255, 255, 255, 0.8);
+            --gradient: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: #f1f2f6;
+            overflow-x: hidden;
+        }
+
+        /* --- Animated Hero --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(255,71,87,0.4));
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        /* --- Modern Buttons --- */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-button {
+            padding: 15px 35px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.5);
+        }
+
+        /* --- News Section --- */
+        .news-section {
+            padding: 100px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--dark);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* --- Glassmorphism Cards --- */
+        .news-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            overflow: hidden;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .news-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .news-image-wrap {
+            height: 230px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.8s;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.2);
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-tag {
+            background: var(--gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .news-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .news-excerpt {
+            color: #636e72;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <p data-aos="fade-up">হ্যালো গরীবেরা</p>
+        <h1 data-aos="zoom-in"><span>প্রথম আলু</span></h1>
+        
+        <div class="btn-container">
+            <a href="#latest-news" class="cta-button" data-aos="fade-right">ভিক্ষুকেরো সময়ের দাম আছে কিন্তু 🫵</a>
+            <a href="#latest-news" class="cta-button" data-aos="fade-left" style="background: #222;">মরার জন্য নিচে যাও ↓</a>
+        </div>
+    </header>
+
+    <section id="latest-news" class="news-section">
+        <h2 class="section-title" data-aos="fade-up">সাম্প্রতিক অঘটনসমূহ</h2>
+        
+        <div class="news-grid">
+            
+            <article class="news-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="news-image-wrap">
+                    <img src="image_0.png" alt=" immature boy" class="news-image">
+                </div>
+                <div class="news-content">
+                    <span class="news-tag">বাশি খবর</span>
+                    <h3 class="news-title">মানুষ কিভাবে এত immature হয়?</h3>
+                    <p class="news-excerpt">ক্লাব মেম্বার কে বিনা নোটিশ এ বের করে দেওয়ায় মাহি ভাইয়া তাকে কিছু জিজ্ঞাসা করেছিলেন তবে তিনি তার উত্তর নাহ দিয়েই গ্রুপ থেকে লিভ নিয়ে নে, তিনি এর দ্বাবারা কি বুঝাতে চাচ্ছিলেন এটা কারোর বোধগম্য	নয়।
+এখনো যানা যায়নি আসলে ঠিক কি কারণে নিজেকে পুকি দাবি করা ছেলেটা পদত্যাগ করলো</p>
+                    <a href="#" class="read-more">পড়ার মতো আর কিছুই নাই &rarr;</a>
+                </div>
+            </article>
+
+            <article class="news-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="news-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=500" alt="Cricket" class="news-image">
+                </div>
+                <div class="news-content">
+                    <span class="news-tag"> প্রতিবন্ধিদের খবর</span>
+                    <h3 class="news-title">মশা ও পাখি মিথুন ও ক্রিকেটার </h3>
+                    <p class="news-excerpt">বাংলাদেশ ক্রিকেট নিয়ে কিছু না বলাই ভালো। এমনিতেই কষ্টে আছি।</p>
+                    <a href="#" class="read-more">Read More &rarr;</a>
+                </div>
+            </article>
+
+            <article class="news-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="news-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500" alt="AI" class="news-image">
+                </div>
+                <div class="news-content">
+                    <span class="news-tag">দুঃসংবাদ</span>
+                    <h3 class="news-title">ভবিষ্যতে তোমার চাকরি আমিই খাবো!</h3>
+                    <p class="news-excerpt">শোন তাহলে কিভাবে এই ওয়েব পেজ টাহ যে বানাইছে সে নিজেও আমার থেকে স্ট্রাকচার কপি করে নিছে তাই সবকিছুতেই মোটামুটি আমাকে লাগে এমনকি তোমাদের ডিবেটারদের প্রধান হাতিয়ার এই আমি।</p>
+                    <a href="#" class="read-more">যা পড়ছিস এইটাই অনেক &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <footer>
+        <p data-aos="fade-in">&copy; ২০২৬ | এইসব ফালতু জিনিস নাহ পড়ে কামব্যাক দেও ভাই!</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+</html>
